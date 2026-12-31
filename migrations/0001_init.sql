@@ -1,0 +1,12 @@
+CREATE TABLE categories(id INTEGER PRIMARY KEY, name TEXT NOT NULL, sort_order INTEGER DEFAULT 0);
+CREATE TABLE products(id INTEGER PRIMARY KEY, category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL, title TEXT NOT NULL, summary TEXT, description TEXT, features TEXT, image TEXT, available INTEGER DEFAULT 1, featured INTEGER DEFAULT 0, published INTEGER DEFAULT 0, sort_order INTEGER DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE packages(id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE, name TEXT NOT NULL, price INTEGER, description TEXT, sort_order INTEGER DEFAULT 0);
+CREATE TABLE pc_builds(id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT, usage TEXT, cpu TEXT, gpu TEXT, motherboard TEXT, ram TEXT, storage TEXT, psu TEXT, pc_case TEXT, cooling TEXT, price INTEGER, image TEXT, available INTEGER DEFAULT 1, published INTEGER DEFAULT 0, sort_order INTEGER DEFAULT 0);
+CREATE TABLE services(id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT, pricing TEXT, turnaround TEXT, image TEXT, available INTEGER DEFAULT 1, published INTEGER DEFAULT 0, sort_order INTEGER DEFAULT 0);
+CREATE TABLE portfolio(id INTEGER PRIMARY KEY, service_id INTEGER REFERENCES services(id) ON DELETE SET NULL, title TEXT NOT NULL, image TEXT, published INTEGER DEFAULT 0, sort_order INTEGER DEFAULT 0);
+CREATE TABLE settings(id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, value TEXT);
+CREATE TABLE submissions(id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN('inquiry','collaboration')), name TEXT NOT NULL, contact TEXT NOT NULL, category TEXT, portfolio_url TEXT, message TEXT NOT NULL, ip_hash TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX idx_products ON products(published, sort_order);
+CREATE INDEX idx_packages ON packages(product_id);
+CREATE INDEX idx_rate ON submissions(ip_hash, created_at);
+INSERT INTO settings(key,value) VALUES('site_title','NOVA'),('hero_title','Digital goods, custom PCs and artwork, made to order.'),('hero_text','Tell us what you need and we will talk it through on WhatsApp.'),('whatsapp',''),('payment_provider','DANA QRIS'),('payment_qris_image',''),('payment_instructions','');

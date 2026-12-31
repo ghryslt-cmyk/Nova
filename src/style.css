@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@layer base{
+body{background:#f5f6fa;color:#17191f;font-family:"Bricolage Grotesque",sans-serif}
+input:not([type=radio]),textarea,select{width:100%;border:1px solid #c5c9d6;border-radius:8px;padding:.6rem .8rem;background:#fff}
+}
+@layer components{
+.btn{display:inline-block;background:#2743d6;color:#fff;border-radius:8px;padding:.65rem 1.1rem;font-weight:700;text-align:center}
+.btn2{display:inline-block;border:2px solid #2743d6;color:#2743d6;border-radius:8px;padding:.55rem 1rem;font-weight:700;text-align:center}
+.card{background:#fff;border:1px solid #e3e5ec;border-radius:10px;overflow:hidden}
+.chip{border:1px solid #c5c9d6;background:#fff;border-radius:99px;padding:.35rem .9rem;white-space:nowrap}
+.on{background:#17191f;color:#fff;border-color:#17191f}
+.grid-p{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+.row{display:block;border-top:1px solid #dadce3;padding:1.25rem 0}
+}
