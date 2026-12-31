@@ -4,7 +4,7 @@ compatibility_date = "2026-09-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "nova"
-database_id = 30ec1ea4-96e0-4108-ab88-1cc441c7b10d
+database_id = "30ec1ea4-96e0-4108-ab88-1cc441c7b10d"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "nova-media"
